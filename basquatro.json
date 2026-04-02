@@ -1,0 +1,10 @@
+{
+	"id": "basquatro",
+	"name": "Basquatro",
+	"author": ["Birdwards"],
+	"description": "UI revamp to allow the game to be played with motion controls, requiring a squat to pick up a card",
+	"prefix": "squat",
+	"main_file": "main.lua",
+	"version": "0.0.1",
+	"dependencies": ["Steamodded (>=1.0.0~BETA-1503a)"],
+}

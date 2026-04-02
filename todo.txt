@@ -1,0 +1,10 @@
+add this to git-ignore
+ x joker sell button appearing behind other jokers (as are tarot use buttons and shop buy and use buttons!)
+ x view deck doesn't work in tarot area or blind select (and actually clicking doesn't work anywhere because it picks up the card)
+deck preview should show over play area
+ x tarot booster state reads 999 on reload; is it different when entered the first time? (nope!)
+prevent clicking on shop cards from dismissing buttons
+better hand highlighting for tarot/spectral boosters
+figure out why card description tooltip sometimes stays up
+highlight hand area when card returned from play to hand (may require direct lovely injection)
+why does merely overriding Card:draw() cause use/sell buttons to appear behind neighbor instead of in front?
