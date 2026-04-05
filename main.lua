@@ -208,3 +208,15 @@ function search_parents(child, maybe_parent)
         return search_parents(child.parent, maybe_parent)
     end
 end
+
+card_click_ref = Card.click
+function Card:click()
+    if (self.area and  self.area.config.type == 'deck') then
+        ret = card_click_ref(self)
+        return(ret)
+    end
+
+    self.states.drag.is = true
+    self:set_offset(G.CONTROLLER.cursor_down.T, 'Click')
+    G.CONTROLLER.dragging.target = self
+end
