@@ -107,7 +107,7 @@ function CardArea:align_cards()
     if self.config.type == 'hand' and (G.STATE == G.STATES.SELECTING_HAND or G.STATE == G.STATES.DRAW_TO_HAND) then --not (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.PLANET_PACK) then
         for k, card in ipairs(self.cards) do
             if card.highlighted and not card.states.drag.is then 
-                card.T.y = card.T.y + G.HIGHLIGHT_H - G.hand.T.y 
+                card.T.y = card.T.y + G.HIGHLIGHT_H - G.hand.T.y
             end
         end
     end 
@@ -157,7 +157,7 @@ end
 card_hover_ref = Card.hover
 function Card:hover()
     if self.facing == 'front' and (not self.states.drag.is or G.CONTROLLER.HID.touch) and not self.no_ui and not G.debug_tooltip_toggle then 
-        if (self.area.config.type == 'joker' or self.area.config.type == 'consumeable' or self.area.config.type == 'shop') and not self.highlighted then
+        if self.area and (self.area.config.type == 'joker' or self.area.config.type == 'consumeable' or self.area.config.type == 'shop') and not self.highlighted then
             self.area:add_to_highlighted(self)            
         end
     end
@@ -185,9 +185,9 @@ end
 --no ref because brand-new function (Card did not previously override Node:stop_drag())
 function Card:stop_drag()
     if self.area == G.hand then
-        if (self.T.y <= G.DRAG_THRESHOLD_PLAY or G.STATE ~= G.STATES.SELECTING_HAND) and not self.highlighted then 
+        if (self.T.y <= G.DRAG_THRESHOLD_PLAY or (self.area and self.area.config.type ~= 'hand')) and not self.highlighted then 
             self.area:add_to_highlighted(self)
-        elseif (self.T.y >= G.DRAG_THRESHOLD_HAND or G.STATE ~= G.STATES.SELECTING_HAND) and self.highlighted then
+        elseif (self.T.y >= G.DRAG_THRESHOLD_HAND or (self.area and self.area.config.type ~= 'hand')) and self.highlighted then
             self.area:remove_from_highlighted(self)
             play_sound('cardSlide2', nil, 0.3)
         end
@@ -211,7 +211,7 @@ end
 
 card_click_ref = Card.click
 function Card:click()
-    if (self.area and  self.area.config.type == 'deck') then
+    if (self.area and self.area.config.type == 'deck') then
         ret = card_click_ref(self)
         return(ret)
     end
